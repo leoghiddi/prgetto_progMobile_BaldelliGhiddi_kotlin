@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">Goodfellas</string>
+    <string name="only_goodgames">Only GoodGames</string>
+    <string name="you_will_have_only_ggs">you will have only GGs</string>
+    <string name="for_gamers_nfrom_gamers">For Gamers\nFrom Gamers!</string>
+    <string name="goodgames">GoodGames:</string>
+    <string name="password">Password</string>
+    <string name="gamertag_o_email">Gamertag o email</string>
+    <string name="log_in">Log In</string>
+    <string name="non_hai_un_account_crealo_ora">Non hai un account?
+        <font color="#0000ff"><u>Crealo ora!</u></font>
+    </string>
+    <string name="sign_in">Sign In</string>
+    <string name="gamertag">Gamertag</string>
+    <string name="inserisci_email">Inserisci Email</string>
+    <string name="crea_password">Crea Password</string>
+    <string name="benvenuto">Benvenuto!</string>
+    <string name="cera_il_tuo_account_inserendo_il_tuo_gamertag">Cera il tuo account inserendo il tuo gamertag!</string>
 </resources>
