@@ -3,7 +3,8 @@
     <string name="only_goodgames">Only GoodGames</string>
     <string name="you_will_have_only_ggs">you will have only GGs</string>
     <string name="for_gamers_nfrom_gamers">For Gamers\nFrom Gamers!</string>
-    <string name="goodgames">GoodGames:</string>
+    <string name="goodgames_1">GoodGames:</string>
+    <string name="goodgames_2">GoodGames</string>
     <string name="password">Password</string>
     <string name="gamertag_o_email">Gamertag o email</string>
     <string name="log_in">Log In</string>
@@ -16,4 +17,6 @@
     <string name="crea_password">Crea Password</string>
     <string name="benvenuto">Benvenuto!</string>
     <string name="cera_il_tuo_account_inserendo_il_tuo_gamertag">Cera il tuo account inserendo il tuo gamertag!</string>
+    <string name="Email" />
+    <string name="email">Email</string>
 </resources>

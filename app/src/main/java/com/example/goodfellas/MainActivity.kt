@@ -2,47 +2,48 @@ package com.example.goodfellas
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Toast
-import com.google.android.material.bottomnavigation.BottomNavigationView
-
+import com.example.goodfellas.databinding.ActivityMainBinding
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var auth : FirebaseAuth
+    private lateinit var firestore : FirebaseFirestore
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        setContentView(R.layout.activity_main)
-        val bottomNavigationView: BottomNavigationView = findViewById(R.id.bottom_navigation)
+        setupFirebase()
+        mostraDatiUtente()
 
-        // logica di navigazione dei pulsanti della bottom. da sistemare quando aggiungeremo le altre pagine
-        bottomNavigationView.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    // Logica per passare alla Home
-                    Toast.makeText(this, "Sei in Home", Toast.LENGTH_SHORT).show()
-                    true
-                }
 
-                R.id.nav_wishlist -> {
-                    // logica per la pagina dei post di ricerca
-                    Toast.makeText(this, "Vai a Post", Toast.LENGTH_SHORT).show()
-                    true
-                }
-
-                R.id.nav_profile -> {
-                    // logica per la pagina gestione account
-                    Toast.makeText(this, "Vai a Gestione Account", Toast.LENGTH_SHORT).show()
-                    true
-                }
-
-                R.id.nav_explore -> {
-                    // logica per la pagina di ricerca
-                    Toast.makeText(this, "Vai a Ricerca", Toast.LENGTH_SHORT).show()
-                    true
-                }
-
-                else -> false
-            }
-        }
     }
+
+    private fun mostraDatiUtente() {
+        val currentUser = auth.currentUser
+        val uid = currentUser?.uid.toString()
+        firestore.collection("users").document(currentUser!!.uid).get()
+            .addOnSuccessListener { document ->
+                if (document.exists()) {
+                    val gamertag = document.getString("gamertag") ?: ""
+                    val email = document.getString("email") ?: ""
+                    binding.textView.text = "Gamertag: $gamertag"
+                    binding.textView2.text = "Email: $email"
+
+                }
+            }
+
+
+    }
+
+    private fun setupFirebase() {
+        auth = FirebaseAuth.getInstance()
+        firestore = FirebaseFirestore.getInstance()
+    }
+
+
 }

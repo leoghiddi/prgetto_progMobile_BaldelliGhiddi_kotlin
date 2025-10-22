@@ -14,7 +14,6 @@
         android:clickable="true"
         android:contentDescription="@string/non_hai_un_account_crealo_ora"
         android:focusable="true"
-        android:onClick="goToCreaAcc"
         android:text="@string/non_hai_un_account_crealo_ora"
         android:textAlignment="center"
         android:textColor="#0B0101"
@@ -25,6 +24,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button"
         app:layout_constraintVertical_bias="0.085" />
+
 
     <Button
         android:id="@+id/button"
@@ -37,29 +37,26 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.707" />
-
+        app:layout_constraintVertical_bias="0.748" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/materialCardView"
         android:layout_width="329dp"
         android:layout_height="232dp"
-        android:layout_margin="8dp"
         app:cardBackgroundColor="#BD1212"
         app:cardCornerRadius="16dp"
         app:cardElevation="4dp"
-        app:layout_constraintBottom_toTopOf="@+id/textInputLayoutEmail"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.489"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/my_toolbar"
+        app:layout_constraintBottom_toTopOf="@id/textInputLayoutEmail">
 
         <TextView
             android:id="@+id/textViewGood"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
-            android:text="@string/goodgames"
+            android:text="@string/goodgames_1"
             android:textColor="#FFFAF0"
             android:textSize="42sp"
             android:textStyle="bold" />
@@ -109,12 +106,13 @@
         app:layout_constraintTop_toBottomOf="@+id/materialCardView">
 
         <EditText
+            android:id="@+id/editText"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_gravity="top"
             android:autofillHints=""
-            android:hint="@string/gamertag"
-            android:inputType="textPersonName"
+            android:hint="@string/gamertag_o_email"
+            android:inputType="text"
             android:textAlignment="inherit"
             android:textSize="11sp">
 
@@ -134,7 +132,7 @@
         app:layout_constraintTop_toBottomOf="@+id/textInputLayoutEmail">
 
         <EditText
-            android:id="@+id/editTextTextPassword"
+            android:id="@+id/editTextPassword"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:autofillHints=""
@@ -144,6 +142,33 @@
             android:textSize="11sp"
             />
     </com.google.android.material.textfield.TextInputLayout>
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/my_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#BD1212"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+        <!-- 2. Il Titolo (Nome dell'App) all'interno della Toolbar -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:text="@string/goodgames_2"
+            android:textColor="#FFFAF0"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+    </androidx.appcompat.widget.Toolbar>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
