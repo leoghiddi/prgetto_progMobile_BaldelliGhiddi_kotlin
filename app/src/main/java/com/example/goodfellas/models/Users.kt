@@ -1,4 +1,4 @@
-package com.example.goodfellas
+package com.example.goodfellas.models
 
 data class User (
     val userId: String = "",

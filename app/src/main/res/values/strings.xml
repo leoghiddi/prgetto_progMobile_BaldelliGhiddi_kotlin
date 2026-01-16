@@ -19,4 +19,6 @@
     <string name="cera_il_tuo_account_inserendo_il_tuo_gamertag">Cera il tuo account inserendo il tuo gamertag!</string>
     <string name="Email" />
     <string name="email">Email</string>
+    <string name="cerca_giochi">Cerca giochi...</string>
+    <string name="cerca_i_tuoi_giochi">Cerca i tuoi giochi...</string>
 </resources>

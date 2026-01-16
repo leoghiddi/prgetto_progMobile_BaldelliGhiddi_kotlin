@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.goodfellas.databinding.ActivityLoginBinding
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.firestore.FirebaseFirestore
 
 
@@ -19,21 +20,36 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setupFirebase()
+        val user = auth.currentUser
+        if (user != null) {
+            user.reload()
+                .addOnSuccessListener {
+                    startActivity(Intent(this, MainActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    })
+                }
+                .addOnFailureListener { e ->
+                    if (e is FirebaseAuthInvalidUserException) {
+                        auth.signOut()
+                        startLogin()
+                    }
+                }
+            return
+        }
+        startLogin()
+    }
+    private fun startLogin() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         binding.button.setOnClickListener {
             logIn()
         }
 
-
         binding.textViewCreaAccount.setOnClickListener {
             goToCreaAcc()
         }
-        setupFirebase()
-
     }
-
     private fun setupFirebase() {
         auth = FirebaseAuth.getInstance()
         firestore = FirebaseFirestore.getInstance()
@@ -63,6 +79,13 @@ class LoginActivity : AppCompatActivity() {
 
     }
 
+    private fun goToMainActivity() {
+        val intent = Intent(this, MainActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
+    }
+
     private fun loginGamertag(gamertag: String, password: String) {
         firestore.collection("users").whereEqualTo("gamertag", gamertag )
             .get()
@@ -76,7 +99,7 @@ class LoginActivity : AppCompatActivity() {
                 loginEmail(email, password)
             }
             .addOnFailureListener { exception ->
-                showError("Inserire un gamertag o un email validi")
+                Toast.makeText(this, "Errore: ${exception.message}", Toast.LENGTH_LONG).show()
             }
 
     }
@@ -86,8 +109,7 @@ class LoginActivity : AppCompatActivity() {
             .addOnSuccessListener { authResult ->
                 // Login successo
                 val user = authResult.user
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
+                goToMainActivity()
                 firestore.collection("users").document(user!!.uid).get()
                     .addOnSuccessListener { document ->
                         if (document.exists()) {

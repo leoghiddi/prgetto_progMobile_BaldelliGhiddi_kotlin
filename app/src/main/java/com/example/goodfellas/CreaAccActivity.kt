@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.goodfellas.databinding.ActivityCreaAccBinding
+import com.example.goodfellas.models.User
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -48,40 +49,34 @@ class CreaAccActivity  : AppCompatActivity() {
             return
         }
         binding.button.isEnabled = false
-        createFirebaseUser(gamertag, email, password, auth)
+        checkIfCredentialsAvailable(gamertag, email) { isAvailable, errorType ->
+            if (isAvailable) {
+                // Crea l'account
+                createFirebaseUser(gamertag, email, password)
+            } else {
+                binding.button.isEnabled = true
+
+                when (errorType) {
+                    "email" -> Toast.makeText(this, "Questo Gamertag è già in uso", Toast.LENGTH_LONG).show()
+                    "gamertag" -> Toast.makeText(this, "Questa Email è già in uso", Toast.LENGTH_LONG).show()
+                    else -> Toast.makeText(this, "Errore di verifica", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
 
     }
 
-    private fun createFirebaseUser(gamertag: String, email: String, password: String, auth: FirebaseAuth) {
+    private fun createFirebaseUser(gamertag: String, email: String, password: String) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener { authResult ->
-                firestore.collection("users")
-                    .whereEqualTo("gamertag", gamertag)
-                    .get()
-                    .addOnCompleteListener { task ->
-                        if (task.isSuccessful) {
-                            val exists = true
-                            if (exists) {
-                                binding.button.isEnabled = true
-                                Toast.makeText(this, "Questo Gamertag è già in uso", Toast.LENGTH_LONG).show()
-
-                            }
-                            else {
-                                val user = authResult.user
-                                saveUserToFirestore(user!!.uid, gamertag, email)
-                            }
-                        }
-                    }
-                    .addOnFailureListener { exception ->
-                        binding.button.isEnabled = true
-                        Toast.makeText(this, "Error: ${exception.message}", Toast.LENGTH_LONG).show()
-
-                    }
-
+                val user = authResult.user
+                saveUserToFirestore(user!!.uid, gamertag, email)
             }
             .addOnFailureListener { exception ->
                 binding.button.isEnabled = true
-                Toast.makeText(this, "Error: ${exception.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Error: ${exception.message}", Toast.LENGTH_LONG)
+                    .show()
 
             }
     }
@@ -103,6 +98,49 @@ class CreaAccActivity  : AppCompatActivity() {
             }
 
     }
+    private fun checkIfCredentialsAvailable(gamertag: String, email: String, onResult: (Boolean, String?) -> Unit) {
+        // Controlla l'email
+        checkIfEmailExists(email) { emailExists ->
+            if (emailExists) {
+                onResult(false, "email")
+                return@checkIfEmailExists
+            }
 
+            // controlla il gamertag
+            checkIfGamertagExists(gamertag) { gamertagExists ->
+                if (gamertagExists) {
+                    onResult(false, "gamertag")
+                } else {
+                    onResult(true, null)
+                }
+            }
+        }
+    }
 
+    private fun checkIfGamertagExists(gamertag: String, onResult: (Boolean) -> Unit) {
+        firestore.collection("users").whereEqualTo("gamertag", gamertag).get()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val exists = !task.result?.isEmpty!!
+                    onResult(exists)
+                } else {
+                    onResult(false)
+                }
+            }
+    }
+
+    private fun checkIfEmailExists(email: String, onResult: (Boolean) -> Unit) {
+        auth.fetchSignInMethodsForEmail(email)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val signInMethods = task.result?.signInMethods
+                    val emailExists = signInMethods?.isNotEmpty() ?: false
+                    onResult(emailExists)
+                } else {
+                    onResult(false)
+                }
+            }
+    }
 }
+
+
