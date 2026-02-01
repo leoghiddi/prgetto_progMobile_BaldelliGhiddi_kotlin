@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nuovo Post"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/goodgames_red"
+        android:layout_marginBottom="16dp"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/autoCompleteGameDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nome videogioco" />
+
+    <EditText
+        android:id="@+id/editPostContentDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="descrizione post"
+        android:layout_marginTop="8dp"
+        android:inputType="textMultiLine" />
+
+    <EditText
+        android:id="@+id/editSesh1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="orario e durata (circa)"
+        android:layout_marginTop="8dp"
+        android:inputType="textMultiLine" />
+
+    <EditText
+        android:id="@+id/editSesh2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="tipologia (competitiva, chill, co-op campaign, ...)"
+        android:layout_marginTop="8dp"
+        android:inputType="textMultiLine" />
+
+</LinearLayout>
