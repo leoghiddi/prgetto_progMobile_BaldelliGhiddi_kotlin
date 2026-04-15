@@ -61,5 +61,19 @@
 
     </androidx.recyclerview.widget.RecyclerView>
 
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/tuo_nuovo_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="80dp"
+        app:srcCompat="@android:drawable/ic_input_add"
+        app:backgroundTint="#CE0606"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:clickable="false"
+        android:focusable="false"
+        app:rippleColor="@android:color/transparent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
