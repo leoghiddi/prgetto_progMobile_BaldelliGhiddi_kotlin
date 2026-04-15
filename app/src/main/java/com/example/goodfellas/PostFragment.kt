@@ -1,94 +1,90 @@
 package com.example.goodfellas
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
-import android.widget.*
-import androidx.appcompat.app.AlertDialog
+import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.firebase.database.*
-
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
 
-import android.util.Log
 class PostFragment : Fragment(R.layout.fragment_post) {
 
-    private lateinit var db: FirebaseFirestore
     private lateinit var postAdapter: PostAdapter
-    private val postList = mutableListOf<Post>()
-    private val gameNames = mutableListOf<String>()
+    // Questa sarà la nostra "Sorgente della verità" (tutti i post del DB)
+    private val allPosts = mutableListOf<Post>()
+
+    // Riferimento a Firestore
+    private val db = FirebaseFirestore.getInstance()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Inizializzazione del firestore
-        db = FirebaseFirestore.getInstance()
-
-        // Riferimenti UI
-        val fabCreate = view.findViewById<FloatingActionButton>(R.id.fabCreatePost)
+        val fab = view.findViewById<FloatingActionButton>(R.id.fabCreatePost)
         val searchView = view.findViewById<SearchView>(R.id.searchView)
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerViewPosts)
 
-        // Setup RecyclerView
         recyclerView.layoutManager = LinearLayoutManager(context)
-         postAdapter = PostAdapter(postList)
-         recyclerView.adapter = postAdapter
 
-        // Carica i nomi dei giochi per l'autocompletamento futuro
-        caricaNomiGiochi()
-    }
-    private fun salvaPostSuFirebase(game: String, content: String) {
-        val newPost = hashMapOf(
-            "gameName" to game,
-            "content" to content,
-            "timestamp" to System.currentTimeMillis()
-        )
+        // Inizializziamo l'adapter
+        postAdapter = PostAdapter(mutableListOf())
+        recyclerView.adapter = postAdapter
 
-        // Crea un nuovo documento nella collezione "Posts"
-        db.collection("Posts")
-            .add(newPost)
-            .addOnSuccessListener {
-                Toast.makeText(context, "Post pubblicato!", Toast.LENGTH_SHORT).show()
-            }
-            .addOnFailureListener { e ->
-                Log.e("Firestore", "Errore", e)
-            }
+        loadPostsFromFirestore()
+
+        fab.setOnClickListener {
+            findNavController().navigate(R.id.action_postFragment_to_createPostDialog)
+        }
+
+        setupSearchView(searchView)
     }
 
-    private fun cercarePost(nomeGioco: String) {
-        db.collection("Posts")
-            .whereEqualTo("gameName", nomeGioco)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .get()
-            .addOnSuccessListener { documents ->
-                postList.clear()
-                for (document in documents) {
-                    val post = document.toObject(Post::class.java)
-                    post.postId = document.id
-                    postList.add(post)
+    private fun loadPostsFromFirestore() {
+        db.collection("posts").addSnapshotListener { snapshots, e ->
+            if (e != null) {
+                Log.w("Firestore", "Listen failed.", e)
+                return@addSnapshotListener
+            }
+
+            if (snapshots != null) {
+                allPosts.clear() // Puliamo la lista locale
+                for (doc in snapshots) {
+                    val post = doc.toObject(Post::class.java)
+                    allPosts.add(post)
                 }
-                postAdapter.notifyDataSetChanged()
+                // Mostriamo tutti i post appena scaricati
+                postAdapter.updateData(allPosts)
             }
-            .addOnFailureListener { e ->
-                Log.e("Firestore", "Errore durante la ricerca", e)
-                Toast.makeText(context, "Errore nel caricamento", Toast.LENGTH_SHORT).show()
-            }
+        }
     }
 
-    private fun caricaNomiGiochi() {
-        db.collection("Games")
-            .get()
-            .addOnSuccessListener { documents ->
-                gameNames.clear()
-                for (document in documents) {
-                    // sost. a "title" il vero nome del campo nel db
-                    val name = document.getString("title")
-                    name?.let { gameNames.add(it) }
-                }
+    private fun setupSearchView(searchView: SearchView) {
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean = false
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                filterPosts(newText)
+                return true
             }
+        })
+    }
+
+    private fun filterPosts(query: String?) {
+        // Filtriamo partendo SEMPRE dalla lista completa (allPosts)
+        val filteredList = if (query.isNullOrEmpty()) {
+            allPosts
+        } else {
+            allPosts.filter {
+                it.game?.contains(query, ignoreCase = true) == true ||
+                        it.description?.contains(query, ignoreCase = true) == true ||
+                        it.sessionType?.contains(query, ignoreCase = true) == true
+            }
+        }
+        // Passiamo il risultato del filtro all'adapter
+        postAdapter.updateData(filteredList)
     }
 }

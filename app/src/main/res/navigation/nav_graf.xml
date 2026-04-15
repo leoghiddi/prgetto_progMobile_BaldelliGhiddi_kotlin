@@ -25,7 +25,17 @@
         android:id="@+id/postFragment"
         android:name="com.example.goodfellas.PostFragment"
         android:label="Post"
-        tools:layout="@layout/fragment_post" />
+        tools:layout="@layout/fragment_post">
+        <action
+            android:id="@+id/action_postFragment_to_createPostDialog"
+            app:destination="@id/createPostDialog" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/createPostDialog"
+        android:name="com.example.goodfellas.CreatePostDialog"
+        android:label="Crea Post"
+        tools:layout="@layout/dialog_create_post" />
 
     <fragment
         android:id="@+id/profileFragment"
