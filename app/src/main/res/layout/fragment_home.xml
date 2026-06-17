@@ -15,7 +15,6 @@
         android:elevation="4dp"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-        <!-- Il Titolo all'interno della Topbar -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -27,7 +26,6 @@
 
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- Card con messaggio -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/materialCardView"
         android:layout_width="350dp"
@@ -62,7 +60,6 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- layout Benvenuto -->
     <LinearLayout
         android:id="@+id/layoutWelcome"
         android:layout_width="match_parent"
@@ -91,7 +88,6 @@
 
     </LinearLayout>
 
-    <!-- Layout Preferiti-->
     <LinearLayout
         android:id="@+id/layoutFavorites"
         android:layout_width="match_parent"
@@ -100,7 +96,6 @@
         android:visibility="gone"
         android:orientation="vertical">
 
-        <!-- Titolo sezione preferiti -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -112,7 +107,7 @@
             android:textColor="#650B0101"
             android:textSize="15sp"
             android:textStyle="bold|italic" />
-        <!-- RecyclerView per la lista -->
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewFavorites"
             android:layout_width="match_parent"
