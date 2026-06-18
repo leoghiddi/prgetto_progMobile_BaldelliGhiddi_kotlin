@@ -31,7 +31,7 @@ class PostFragment : Fragment(R.layout.fragment_post) {
 
         recyclerView.layoutManager = LinearLayoutManager(context)
 
-        // Inizializziamo l'adapter
+
         postAdapter = PostAdapter(mutableListOf())
         recyclerView.adapter = postAdapter
 

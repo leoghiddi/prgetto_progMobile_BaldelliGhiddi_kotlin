@@ -43,7 +43,7 @@ class CreatePostDialog : DialogFragment() {
                 if (game.isNotEmpty() && desc.isNotEmpty()) {
                     // Creiamo un oggetto Post
                     val nuovoPost = Post(
-                        id = "", // Firestore genererà l'ID automaticamente
+                        id = "",
                         game = game,
                         description = desc,
                         sessionTime = time,
@@ -55,7 +55,7 @@ class CreatePostDialog : DialogFragment() {
                     db.collection("posts")
                         .add(nuovoPost)
                         .addOnSuccessListener { documentReference ->
-                            // Opzionale: aggiorniamo l'id dentro l'oggetto con quello creato da Firestore
+
                             db.collection("posts").document(documentReference.id)
                                 .update("id", documentReference.id)
 

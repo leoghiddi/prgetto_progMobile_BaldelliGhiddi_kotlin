@@ -63,42 +63,6 @@ class ReviewFragment : Fragment() {
         }
     }
 
-
-
-    /*private fun loadReviews() {
-        lifecycleScope.launch {
-            try {
-                val localReviews = getLocalReviews()
-
-                val firebaseResult = repository.getReviewsFromFirebase(gameId)
-
-                var firebaseReviews = emptyList<Review>()
-
-                firebaseResult.fold(
-                    onSuccess = { reviews -> firebaseReviews = reviews },
-                    onFailure = {
-                        Toast.makeText(requireContext(), "Errore nel caricamento delle recensioni", Toast.LENGTH_SHORT).show()
-                    }
-                )
-                if (firebaseReviews.isEmpty()) {
-                    reviewAdapter.submitList(localReviews)
-                    Toast.makeText(requireContext(), "non ha caricato firebase", Toast.LENGTH_SHORT).show()
-                }
-                else{
-                    val allReviews = combineReviews(localReviews, firebaseReviews)
-                    reviewAdapter.submitList(allReviews)
-                }
-
-
-            } catch (e: Exception) {
-                // Errore: mostra solo locali
-                val localReviews = getLocalReviews()
-                if (localReviews.isNotEmpty()) {
-                    reviewAdapter.submitList(localReviews)
-                }
-            }
-        }
-    }*/
     private fun loadReviews() {
         val localReviews = getLocalReviews()
 
@@ -107,7 +71,6 @@ class ReviewFragment : Fragment() {
 
         repository.getReviewsFromFirebase(gameId) { firebaseReviews ->
 
-            // Aggiorna la UI
             if (firebaseReviews.isEmpty()) {
                 reviewAdapter.submitList(localReviews)
             } else {

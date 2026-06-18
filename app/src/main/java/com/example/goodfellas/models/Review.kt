@@ -1,11 +1,8 @@
 package com.example.goodfellas.models
 
 
-import com.example.goodfellas.R
 import com.google.gson.annotations.SerializedName
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+
 
 data class Review(
     @SerializedName("id")

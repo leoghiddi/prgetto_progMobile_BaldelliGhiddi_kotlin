@@ -22,35 +22,7 @@ class ReviewRepository {
         }
     }
 
-    // Recupera recensioni da Firebase filtrate per gameId
-   /* suspend fun getReviewsFromFirebase(gameId: Int): Result<List<Review>> {
-        return try {
-            val querySnapshot = reviewsCollection
-                .whereEqualTo("gameId", gameId)
-                .get()
-                .await()
 
-            val reviews = querySnapshot.documents.mapNotNull { document ->
-                // Mappa manualmente se non c'è un costruttore vuoto, oppure usa toObject
-                // Se Review ha un costruttore che accetta tutti i campi, possiamo mapparlo dai dati
-                val data = document.data
-                if (data != null) {
-                    Review(
-                        id = document.id,
-                        userId = data["userId"] as? String ?: "",
-                        userGmt = data["userGmt"] as? String ?: "",
-                        rating = (data["rating"] as? Number)?.toDouble() ?: 0.0,
-                        date = data["date"] as? String ?: "",
-                        text = data["text"] as? String ?: "",
-                        gameId = gameId
-                    )
-                } else null
-            }
-            Result.success(reviews)
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }*/
     fun getReviewsFromFirebase(gameId: Int, onUpdate: (List<Review>) -> Unit) {
         val collection = reviewsCollection
 
@@ -58,7 +30,7 @@ class ReviewRepository {
             .whereEqualTo("gameId", gameId)
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
-                    android.util.Log.e("ReviewRepository", "Errore listener: ${error.message}")
+                    Log.e("ReviewRepository", "Errore listener: ${error.message}")
                     return@addSnapshotListener
                 }
 
@@ -78,12 +50,11 @@ class ReviewRepository {
                             )
                         } else null
                     } catch (e: Exception) {
-                        android.util.Log.e("ReviewRepository", "Errore mappatura: ${e.message}")
+                        Log.e("ReviewRepository", "Errore mappatura: ${e.message}")
                         null
                     }
                 } ?: emptyList()
 
-                // Chiama il callback con la lista aggiornata
                 onUpdate(reviews)
             }
     }
