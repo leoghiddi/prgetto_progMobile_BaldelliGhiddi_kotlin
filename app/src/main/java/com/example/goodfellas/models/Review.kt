@@ -1,16 +1,21 @@
 package com.example.goodfellas.models
 
+
+import com.example.goodfellas.R
 import com.google.gson.annotations.SerializedName
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 data class Review(
-    @SerializedName("author")
-    val author: String,
+    @SerializedName("id")
+    val id: String,
+
+    @SerializedName("userGmt")
+    val userGmt: String,
 
     @SerializedName("rating")
-    val rating: Int,
+    val rating: Double,
 
     @SerializedName("date")
     val date: String,
@@ -18,17 +23,22 @@ data class Review(
     @SerializedName("text")
     val text: String,
 
+    @SerializedName("gameId")
+    val gameId: Int?,
+
+    @SerializedName("userId")
+    val userId: String
+
 ) {
-
-    fun getFormattedDate(): String {
-        return try {
-            val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.getDefault())
-            val outputFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-            val dateObj = inputFormat.parse(date)
-            outputFormat.format(dateObj ?: Date())
-        } catch (e: Exception) {
-            date
-        }
+    fun toMap(): Map<String, Any> {
+        return mapOf(
+            "id" to id,
+            "userId" to userId,
+            "userGmt" to userGmt,
+            "rating" to rating,
+            "date" to date,
+            "text" to text,
+            "gameId" to (gameId ?: 0),
+        )
     }
-
 }

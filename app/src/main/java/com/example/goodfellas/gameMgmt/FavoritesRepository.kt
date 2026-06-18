@@ -60,17 +60,6 @@ class FavoritesRepository    {
         }
     }
 
-    // Controlla se è nei preferiti
-    /*suspend fun isFavorite(gameId: Int): Boolean {
-        return try {
-            val favoritesCollection = getFavoritesCollection() ?: return false
-            val document = favoritesCollection.document(gameId.toString()).get().await()
-            document.exists()
-        } catch (e: Exception) {
-            false
-        }
-    }*/
-
     // Ottieni favoriti in tempo reale
     fun getFavoritesLive(onUpdate: (List<Game>) -> Unit) {
         val favoritesCollection = getFavoritesCollection() ?: return

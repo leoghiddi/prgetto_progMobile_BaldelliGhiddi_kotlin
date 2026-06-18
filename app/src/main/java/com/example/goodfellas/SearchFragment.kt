@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.SearchView
 import android.widget.Toast
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -104,9 +105,11 @@ class SearchFragment : Fragment(), GamesAdapter.OnGameItemClickListener {
     }
 
     override fun onRecensioniClick(game: Game) {
-        findNavController().navigate(
-            R.id.action_searchFragment_to_reviewFragment,
+        val action = SearchFragmentDirections.actionSearchFragmentToReviewFragment(
+            gameId = game.id,
+            gameName = game.name,
         )
+        findNavController().navigate(action)
     }
 
     override fun onAddFavoritesClick(game: Game) {

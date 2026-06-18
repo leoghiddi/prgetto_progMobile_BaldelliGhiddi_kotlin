@@ -9,16 +9,17 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.goodfellas.gameMgmt.PostAdapter
+import com.example.goodfellas.models.Post
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.firebase.firestore.FirebaseFirestore
 
 class PostFragment : Fragment(R.layout.fragment_post) {
 
     private lateinit var postAdapter: PostAdapter
-    // Questa sarà la nostra "Sorgente della verità" (tutti i post del DB)
+
     private val allPosts = mutableListOf<Post>()
 
-    // Riferimento a Firestore
     private val db = FirebaseFirestore.getInstance()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -74,7 +75,6 @@ class PostFragment : Fragment(R.layout.fragment_post) {
     }
 
     private fun filterPosts(query: String?) {
-        // Filtriamo partendo SEMPRE dalla lista completa (allPosts)
         val filteredList = if (query.isNullOrEmpty()) {
             allPosts
         } else {
@@ -84,7 +84,6 @@ class PostFragment : Fragment(R.layout.fragment_post) {
                         it.sessionType?.contains(query, ignoreCase = true) == true
             }
         }
-        // Passiamo il risultato del filtro all'adapter
         postAdapter.updateData(filteredList)
     }
 }

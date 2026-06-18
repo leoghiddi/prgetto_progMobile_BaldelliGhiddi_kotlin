@@ -119,7 +119,7 @@
             android:contentDescription="Recensioni"
             android:focusable="true"
             android:gravity="center"
-            android:text="Recensioni(n)"
+            android:text="Recensioni"
             android:textStyle="bold" />
 
         <TextView
@@ -132,7 +132,7 @@
             android:contentDescription="Post di Ricerca"
             android:focusable="true"
             android:gravity="center"
-            android:text="Post di Ricerca(n)"
+            android:text="Post di Ricerca"
             android:textStyle="bold" />
     </com.google.android.material.card.MaterialCardView>
 

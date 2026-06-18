@@ -1,13 +1,14 @@
-package com.example.goodfellas
+package com.example.goodfellas.dialogs
 
 import android.app.Dialog
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
+import com.example.goodfellas.R
+import com.example.goodfellas.models.Post
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -28,6 +29,7 @@ class CreatePostDialog : DialogFragment() {
         val description = view.findViewById<EditText>(R.id.editPostContentDialog)
         val sessionTime = view.findViewById<EditText>(R.id.editSesh1)
         val sessionType = view.findViewById<EditText>(R.id.editSesh2)
+
 
         builder.setView(view)
             // Pulsante di conferma
@@ -57,10 +59,14 @@ class CreatePostDialog : DialogFragment() {
                             db.collection("posts").document(documentReference.id)
                                 .update("id", documentReference.id)
 
-                            Toast.makeText(context, "Post pubblicato su Firestore!", Toast.LENGTH_SHORT).show()
+                            context?.let {
+                                Toast.makeText(it, "Post pubblicato su Firestore!", Toast.LENGTH_SHORT).show()
+                            }
                         }
                         .addOnFailureListener { e ->
-                            Toast.makeText(context, "Errore: ${e.message}", Toast.LENGTH_SHORT).show()
+                            context?.let {
+                                Toast.makeText(it, "Errore: ${e.message}", Toast.LENGTH_SHORT).show()
+                            }
                         }
                 }
             }
@@ -71,4 +77,5 @@ class CreatePostDialog : DialogFragment() {
 
         return builder.create()
     }
+
 }

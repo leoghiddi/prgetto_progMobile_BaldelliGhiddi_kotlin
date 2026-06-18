@@ -9,6 +9,7 @@ import android.widget.TextView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import android.widget.Button
+import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -141,9 +142,11 @@ class HomeFragment : Fragment(), GamesAdapter.OnGameItemClickListener {
     }
 
     override fun onRecensioniClick(game: Game) {
-        findNavController().navigate(
-            R.id.action_homeFragment_to_reviewFragment,
-        )
+        val action = HomeFragmentDirections.actionHomeFragmentToReviewFragment(
+                gameId = game.id,
+                gameName = game.name,
+            )
+        findNavController().navigate(action)
     }
 
     override fun onAddFavoritesClick(game: Game) {
